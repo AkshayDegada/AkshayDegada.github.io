@@ -3,31 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shrivon Technologies Pvt Ltd · Apps & Games</title>
-<style>:root{--ink:#1d1a2e;--soft:#5b5670;--line:#e6e2f0;--accent:#6c3ce0;--bg:#faf9fd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 22px 64px}
-header a{color:var(--accent);text-decoration:none;font-weight:600}
-h1{font-size:30px;line-height:1.25;margin:18px 0 6px}h2{font-size:20px;margin:34px 0 8px}h3{font-size:17px;margin:22px 0 6px}
-p,li{color:var(--ink)}.meta{color:var(--soft);font-size:14px;margin:0 0 24px}
-a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
-th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#f1eefa}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
-.card h2{margin-top:0}.links a{margin-right:16px}footer{margin-top:48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+<title>Shrivon Technologies · Games with a big pull</title>
+<meta name="description" content="Shrivon Technologies makes easy-to-start, hard-to-put-down games for phones. Meet RiftRun: 500 levels of physics puzzles.">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:500;font-display:swap;src:url(figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(figtree-latin-600-normal.woff2) format("woff2")}
+</style>
+<style>
+  :root {
+    --night: #2a1a5e;      /* brand violet, page */
+    --dusk: #3a2780;       /* raised surfaces */
+    --hole: #0e0726;       /* the hole itself */
+    --glow: #b79cff;       /* event-horizon lilac */
+    --coin: #ffc83d;       /* coins, primary action */
+    --candy: #ff5d8f;      /* crates' ribbon, sparing */
+    --mist: #d9d0f5;       /* secondary text on violet */
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--night); color: var(--white);
+    font: 400 17px/1.6 "Figtree", system-ui, sans-serif;
+    /* a faint starfield, like the game's sky */
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #ffffff55 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 9%, #ffffff66 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 42%, #ffffff33 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 61%, #ffffff44 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 70%, #ffffff3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 88%, #ffffff55 50%, transparent 51%);
+    background-attachment: fixed;
+  }
+  a { color: var(--coin); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--coin); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .mark { font: 800 22px/1 "Baloo 2", sans-serif; color: var(--white); text-decoration: none; letter-spacing: -0.01em; }
+  .mark span { color: var(--glow); }
+  .bar nav a { color: var(--mist); text-decoration: none; margin-left: 22px; font-weight: 500; }
+  .bar nav a:hover { color: var(--white); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 32px; min-height: 76vh; padding: 24px 0 56px; }
+  h1 { font: 800 clamp(46px, 7vw, 88px)/0.98 "Baloo 2", sans-serif; letter-spacing: -0.025em; margin: 0 0 22px; }
+  .lede { font-size: 20px; color: var(--mist); max-width: 30ch; margin: 0 0 32px; }
+  .btn {
+    display: inline-block; background: var(--coin); color: var(--hole); text-decoration: none;
+    font: 800 19px/1 "Baloo 2", sans-serif; padding: 17px 26px 14px; border-radius: 999px;
+    box-shadow: 0 6px 0 #c9921a; transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #c9921a; }
+  .btn:active { transform: translateY(6px); box-shadow: 0 0 0 #c9921a; }
+
+  /* the hole: the one bold thing on the page */
+  .hole-stage { position: relative; aspect-ratio: 1; width: min(100%, 520px); justify-self: center; }
+  .hole-stage svg { width: 100%; height: 100%; overflow: visible; }
+  .ring { transform-origin: 260px 260px; animation: turn 40s linear infinite; }
+  .loot { transform-origin: 260px 260px; animation: pull 2.6s cubic-bezier(.55,.05,.7,.35) both; }
+  .loot:nth-of-type(2) { animation-delay: .15s } .loot:nth-of-type(3) { animation-delay: .3s }
+  .loot:nth-of-type(4) { animation-delay: .45s } .loot:nth-of-type(5) { animation-delay: .6s }
+  .loot:nth-of-type(6) { animation-delay: .75s } .loot:nth-of-type(7) { animation-delay: .9s }
+  .loot:nth-of-type(8) { animation-delay: 1.05s }
+  /* items drift in from the edge and get swallowed, once */
+  @keyframes pull {
+    0% { transform: rotate(-70deg) scale(1.25); opacity: 0; }
+    15% { opacity: 1; }
+    70% { transform: rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes turn { to { transform: rotate(360deg); } }
+
+  /* game */
+  .game { padding: 72px 0 40px; }
+  .game-head { display: flex; gap: 22px; align-items: center; margin-bottom: 18px; }
+  .game-head img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 0 0 3px #ffffff22, 0 14px 34px #0e072699; }
+  h2 { font: 800 clamp(34px, 4.6vw, 54px)/1.02 "Baloo 2", sans-serif; letter-spacing: -0.02em; margin: 0; }
+  .soon { display: inline-block; margin-top: 8px; color: var(--hole); background: var(--glow); font-weight: 600; font-size: 14px; padding: 5px 12px; border-radius: 999px; }
+  .pitch { font-size: 19px; color: var(--mist); max-width: 62ch; margin: 18px 0 30px; }
+  .facts { list-style: none; padding: 0; margin: 0 0 44px; display: flex; flex-wrap: wrap; gap: 12px 30px; }
+  .facts li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .facts svg { flex: none; }
+
+  /* screenshots follow a winding road, like the levels */
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; max-width: 880px; }
+  .phone { margin: 0; background: var(--hole); border-radius: 34px; padding: 10px; box-shadow: 0 0 0 2px #ffffff1a, 0 26px 50px #0e0726b3; }
+  .phone img { display: block; width: 100%; border-radius: 26px; }
+  .phone:nth-child(2) { margin-top: 64px; }
+  .phone:nth-child(3) { margin-top: 18px; }
+  .phone figcaption { color: var(--mist); font-size: 14px; text-align: center; padding: 10px 4px 4px; }
+
+  .legal { margin-top: 40px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .legal a { font-weight: 600; }
+
+  /* studio + footer */
+  .studio { border-top: 1px solid #ffffff1f; margin-top: 80px; padding: 48px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  .studio p { margin: 0; color: var(--mist); max-width: 52ch; }
+  .studio strong { color: var(--white); font: 800 24px/1.2 "Baloo 2", sans-serif; display: block; margin-bottom: 6px; }
+  .contact { text-align: right; }
+  .contact a { font-weight: 600; font-size: 18px; }
+  .small { color: #a99fd0; font-size: 14px; margin-top: 6px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 8px; }
+    .hole-stage { width: min(88%, 420px); order: -1; }
+    .lede { max-width: none; }
+    .road { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .phone { scroll-snap-align: center; }
+    .phone:nth-child(2), .phone:nth-child(3) { margin-top: 0; }
+    .studio { grid-template-columns: 1fr; }
+    .contact { text-align: left; }
+    .bar nav a { margin-left: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring, .loot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="./">Shrivon<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#riftrun">Games</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<h1>Shrivon Technologies Pvt Ltd</h1>
-<p class="meta">Mobile apps and games. Contact: <a href="mailto:info@shrivon.com">info@shrivon.com</a></p>
-<div class="card">
-<h2>Pocket Hole Rescue</h2>
-<p>A physics puzzle game: steer a growing hole, swallow everything in your path, build bridges and guide brave little knight Pip safely to the exit. 500 levels, daily challenges, no sign-up needed.</p>
-<p class="links"><a href="pocket-hole-rescue-privacy.html">Privacy Policy</a><a href="pocket-hole-rescue-terms.html">Terms of Use</a></p>
+  <section class="hero">
+    <div>
+      <h1>Small games with a big pull.</h1>
+      <p class="lede">We make phone games that take a second to learn and a long time to put down.</p>
+      <a class="btn" href="#riftrun">Meet RiftRun</a>
+    </div>
+
+    <div class="hole-stage" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#000000"/>
+            <stop offset=".62" stop-color="#0e0726"/>
+            <stop offset=".8" stop-color="#3b1f8f"/>
+            <stop offset="1" stop-color="#b79cff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset=".45" stop-color="#b79cff" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#b79cff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="260" cy="260" r="250" fill="url(#halo)"/>
+        <g class="ring" fill="none" stroke="#b79cff" stroke-linecap="round">
+          <circle cx="260" cy="260" r="168" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 16"/>
+          <path d="M260 120a140 140 0 0 1 140 140" stroke-opacity=".55" stroke-width="3"/>
+          <path d="M260 400a140 140 0 0 1-140-140" stroke-opacity=".55" stroke-width="3"/>
+          <path d="M150 170a150 150 0 0 1 60-38" stroke-opacity=".3" stroke-width="2"/>
+          <path d="M370 350a150 150 0 0 1-60 38" stroke-opacity=".3" stroke-width="2"/>
+        </g>
+        <circle cx="260" cy="260" r="118" fill="url(#core)"/>
+        <circle cx="260" cy="260" r="92" fill="#000"/>
+
+        <!-- loot being pulled in: coins, crates, crystals, a gem -->
+        <g class="loot"><circle cx="420" cy="132" r="17" fill="#ffc83d"/><circle cx="420" cy="132" r="10" fill="none" stroke="#c9921a" stroke-width="3"/></g>
+        <g class="loot"><rect x="70" y="118" width="38" height="38" rx="6" fill="#c97a3a" transform="rotate(-14 89 137)"/><path d="M74 137h30M89 122v30" stroke="#8d4f1f" stroke-width="4" transform="rotate(-14 89 137)"/></g>
+        <g class="loot"><path d="M452 318l16 22-16 22-16-22z" fill="#7ff0ff"/><path d="M452 318l6 22-6 22" fill="#3bc7e0"/></g>
+        <g class="loot"><circle cx="118" cy="410" r="14" fill="#ffc83d"/><circle cx="118" cy="410" r="8" fill="none" stroke="#c9921a" stroke-width="3"/></g>
+        <g class="loot"><rect x="350" y="430" width="30" height="30" rx="5" fill="#ff5d8f" transform="rotate(18 365 445)"/><path d="M350 445h30M365 430v30" stroke="#ffd1e0" stroke-width="3" transform="rotate(18 365 445)"/></g>
+        <g class="loot"><path d="M58 270l12 16-12 16-12-16z" fill="#b79cff"/></g>
+        <g class="loot"><circle cx="246" cy="44" r="11" fill="#ffc83d"/></g>
+        <g class="loot"><ellipse cx="470" cy="224" rx="15" ry="11" fill="#9aa0b8"/><ellipse cx="466" cy="220" rx="6" ry="4" fill="#c9cde0"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="game" id="riftrun">
+    <div class="game-head">
+      <img src="phr-icon.png" alt="RiftRun app icon" width="96" height="96">
+      <div>
+        <h2>RiftRun</h2>
+        <span class="soon">Coming soon to Google Play</span>
+      </div>
+    </div>
+    <p class="pitch">Steer a hole that swallows everything in its path. Feed it rocks, crates and coins, build bridges across chasms, and guide brave little knight Pip safely to the exit. Every level is a new road, from sunny meadows to lava caves and crystal peaks.</p>
+
+    <ul class="facts">
+      <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#ffc83d"/><circle cx="13" cy="13" r="7" fill="none" stroke="#c9921a" stroke-width="2.5"/></svg>500 levels</li>
+      <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="4" width="22" height="20" rx="5" fill="#b79cff"/><rect x="2" y="4" width="22" height="7" rx="3" fill="#ff5d8f"/></svg>New challenges every day</li>
+      <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#7ff0ff" stroke-width="2.5"/><path d="M2 13h22M13 2c4 4 4 18 0 22M13 2c-4 4-4 18 0 22" fill="none" stroke="#7ff0ff" stroke-width="2"/></svg>12 languages</li>
+      <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#34d6a4"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#0e0726" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No sign-up, just play</li>
+    </ul>
+
+    <div class="road">
+      <figure class="phone"><img src="phr-screen-1.jpg" alt="Pip walking a lava road while the hole pulls in rocks" loading="lazy" width="540" height="1169"><figcaption>Lava caves</figcaption></figure>
+      <figure class="phone"><img src="phr-screen-2.jpg" alt="A steel road in the clockwork foundry with crates and gears" loading="lazy" width="540" height="1169"><figcaption>Clockwork foundry</figcaption></figure>
+      <figure class="phone"><img src="phr-screen-3.jpg" alt="A crystal road with a glass bridge over a chasm" loading="lazy" width="540" height="1169"><figcaption>Crystal caverns</figcaption></figure>
+    </div>
+
+    <p class="legal">
+      <a href="riftrun-privacy.html">Privacy Policy</a>
+      <a href="riftrun-terms.html">Terms of Use</a>
+    </p>
+  </section>
+
+  <footer class="studio" id="contact">
+    <div>
+      <strong>Shrivon Technologies Pvt Ltd</strong>
+      <p>An independent studio in India making apps and games for phones.</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:info@shrivon.com">info@shrivon.com</a>
+      <div class="small">© 2026 Shrivon Technologies Pvt Ltd</div>
+    </div>
+  </footer>
 </div>
-<p>Questions, feedback or data requests: <a href="mailto:info@shrivon.com">info@shrivon.com</a></p>
-<footer>© 2026 Shrivon Technologies Pvt Ltd · Contact: <a href="mailto:info@shrivon.com">info@shrivon.com</a></footer>
-</main>
 </body>
 </html>

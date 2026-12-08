@@ -1,0 +1,4 @@
+# app-ads.txt for Shrivon Technologies Pvt Ltd
+# Replace pub-0000000000000000 with your AdMob publisher ID
+# (AdMob → Settings → Account information → Publisher ID) before going live.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
